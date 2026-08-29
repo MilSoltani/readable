@@ -5,6 +5,8 @@ export const userSchema = z.object({
   email: z.email().max(255),
   name: z.string().min(1).max(255),
   password: z.string().min(8),
+  resetToken: z.string().nullable().optional(),
+  resetTokenExpires: z.date().nullable().optional(),
   createdAt: z.date(),
   updatedAt: z.date(),
 });

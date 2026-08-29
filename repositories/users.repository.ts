@@ -83,4 +83,38 @@ export const usersRepository = {
 
     return user;
   },
+
+  setResetToken: async (
+    email: string,
+    token: string,
+    expires: Date,
+  ): Promise<void> => {
+    await database
+      .update(usersTable)
+      .set({
+        resetToken: token,
+        resetTokenExpires: expires,
+      })
+      .where(eq(usersTable.email, email));
+  },
+
+  findUserByResetToken: async (token: string): Promise<User | null> => {
+    const [user] = await database
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.resetToken, token))
+      .limit(1);
+
+    return user;
+  },
+
+  clearResetToken: async (email: string): Promise<void> => {
+    await database
+      .update(usersTable)
+      .set({
+        resetToken: null,
+        resetTokenExpires: null,
+      })
+      .where(eq(usersTable.email, email));
+  },
 };

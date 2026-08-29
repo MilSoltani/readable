@@ -6,6 +6,15 @@ export const signinCredentialsSchema = z.object({
   password: z.string(),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z.email(),
+});
+
+export const resetPasswordSchema = z.object({
+  token: z.string(),
+  password: z.string().min(8),
+});
+
 export const authResponseSchema = z.object({
   success: z.boolean(),
   message: z.string(),
@@ -13,6 +22,8 @@ export const authResponseSchema = z.object({
 });
 
 export type SigninCredentials = z.infer<typeof signinCredentialsSchema>;
+export type ForgotPasswordPayload = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordPayload = z.infer<typeof resetPasswordSchema>;
 export type AuthResponse = z.infer<typeof authResponseSchema>;
 
 export type AuthActionState = AuthResponse | null;

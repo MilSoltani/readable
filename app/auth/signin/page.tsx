@@ -46,6 +46,15 @@ export default function LoginPage() {
         <Button type="submit" disabled={isPending}>
           {isPending ? "Logging in..." : "Login"}
         </Button>
+
+        <p className="text-center text-sm">
+          <a
+            href="/auth/forgot-password"
+            className="text-primary hover:underline"
+          >
+            Forgot password?
+          </a>
+        </p>
       </form>
     </div>
   );
