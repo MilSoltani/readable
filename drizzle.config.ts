@@ -2,7 +2,7 @@ import { defineConfig } from "drizzle-kit";
 import { env } from "./lib/env";
 
 export default defineConfig({
-  schema: "./features/**/*.table.ts",
+  schema: "./lib/database/tables/*.table.ts",
   out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {

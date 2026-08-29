@@ -1,0 +1,26 @@
+import { z } from "zod";
+
+export const userSchema = z.object({
+  id: z.uuid(),
+  email: z.email().max(255),
+  name: z.string().min(1).max(255),
+  password: z.string().min(8),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+});
+
+export const createUserSchema = userSchema.pick({
+  email: true,
+  name: true,
+  password: true,
+});
+
+export const updateUserSchema = createUserSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  });
+
+export type User = z.infer<typeof userSchema>;
+export type CreateUserPayload = z.infer<typeof createUserSchema>;
+export type UpdateUserPayload = z.infer<typeof updateUserSchema>;
