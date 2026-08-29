@@ -12,7 +12,7 @@ export async function updatePasswordAction(
   formData: FormData,
 ): Promise<{ success: boolean; message: string }> {
   const user = await getCurrentUser();
-  if (!user) redirect("/auth/signin");
+  if (!user || typeof user.sub !== "string") redirect("/auth/signin");
 
   const currentPassword = formData.get("currentPassword") as string;
   const newPassword = formData.get("newPassword") as string;

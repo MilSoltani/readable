@@ -117,4 +117,53 @@ export const usersRepository = {
       })
       .where(eq(usersTable.email, email));
   },
+
+  setEmailConfirmToken: async (
+    id: string,
+    newEmail: string,
+    token: string,
+    expires: Date,
+  ): Promise<void> => {
+    await database
+      .update(usersTable)
+      .set({
+        newEmail,
+        emailConfirmToken: token,
+        emailConfirmTokenExpires: expires,
+      })
+      .where(eq(usersTable.id, id));
+  },
+
+  findUserByEmailConfirmToken: async (token: string): Promise<User | null> => {
+    const [user] = await database
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.emailConfirmToken, token))
+      .limit(1);
+
+    return user;
+  },
+
+  confirmEmailChange: async (id: string): Promise<void> => {
+    await database
+      .update(usersTable)
+      .set({
+        email: usersTable.newEmail,
+        newEmail: null,
+        emailConfirmToken: null,
+        emailConfirmTokenExpires: null,
+      })
+      .where(eq(usersTable.id, id));
+  },
+
+  clearEmailChangeRequest: async (id: string): Promise<void> => {
+    await database
+      .update(usersTable)
+      .set({
+        newEmail: null,
+        emailConfirmToken: null,
+        emailConfirmTokenExpires: null,
+      })
+      .where(eq(usersTable.id, id));
+  },
 };

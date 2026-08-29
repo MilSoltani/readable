@@ -20,6 +20,15 @@ export const updatePasswordSchema = z.object({
   newPassword: z.string().min(8),
 });
 
+export const updateEmailSchema = z.object({
+  currentPassword: z.string(),
+  newEmail: z.email().max(255),
+});
+
+export const confirmEmailSchema = z.object({
+  token: z.string(),
+});
+
 export const authResponseSchema = z.object({
   success: z.boolean(),
   message: z.string(),
