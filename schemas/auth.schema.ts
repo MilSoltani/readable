@@ -15,6 +15,11 @@ export const resetPasswordSchema = z.object({
   password: z.string().min(8),
 });
 
+export const updatePasswordSchema = z.object({
+  currentPassword: z.string(),
+  newPassword: z.string().min(8),
+});
+
 export const authResponseSchema = z.object({
   success: z.boolean(),
   message: z.string(),
