@@ -8,9 +8,11 @@ export const signinCredentialsSchema = z.object({
 
 export const authResponseSchema = z.object({
   success: z.boolean(),
-  message: z.string().optional(),
+  message: z.string(),
   user: userSchema.omit({ password: true }).optional(),
 });
 
 export type SigninCredentials = z.infer<typeof signinCredentialsSchema>;
 export type AuthResponse = z.infer<typeof authResponseSchema>;
+
+export type AuthActionState = AuthResponse | null;

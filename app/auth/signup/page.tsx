@@ -1,46 +1,61 @@
+"use client";
+
+import { useActionState } from "react";
+
+import { signupAction } from "@/actions/signup.action";
+import { Button } from "@/components/ui/button";
+import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
 export default function SignupPage() {
+  const [state, formAction, isPending] = useActionState(signupAction, null);
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <form
-        action={async (formData) => {
-          "use server";
-          const { signupAction } = await import("@/actions/signup.action");
-          const name = formData.get("name") as string;
-          const email = formData.get("email") as string;
-          const password = formData.get("password") as string;
-          await signupAction({ name, email, password });
-        }}
-        className="flex flex-col gap-4 w-80"
-      >
+      <form action={formAction} className="flex flex-col gap-4 w-80">
         <h1 className="text-2xl font-bold text-center">Sign Up</h1>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          required
-          className="px-4 py-2 border rounded"
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          required
-          className="px-4 py-2 border rounded"
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          required
-          minLength={8}
-          className="px-4 py-2 border rounded"
-        />
-        <button
-          type="submit"
-          className="px-4 py-2 bg-primary text-primary-foreground rounded"
-        >
-          Sign Up
-        </button>
+
+        {state?.message && !state.success && (
+          <p className="text-red-500 text-center text-sm">{state.message}</p>
+        )}
+
+        <Field>
+          <FieldLabel>
+            <Label>Name</Label>
+          </FieldLabel>
+          <FieldContent>
+            <Input type="text" name="name" placeholder="Name" required />
+          </FieldContent>
+        </Field>
+
+        <Field>
+          <FieldLabel>
+            <Label>Email</Label>
+          </FieldLabel>
+          <FieldContent>
+            <Input type="email" name="email" placeholder="Email" required />
+          </FieldContent>
+        </Field>
+
+        <Field>
+          <FieldLabel>
+            <Label>Password</Label>
+          </FieldLabel>
+          <FieldContent>
+            <Input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+              minLength={8}
+            />
+          </FieldContent>
+        </Field>
+
+        <Button type="submit" disabled={isPending}>
+          {isPending ? "Signing up..." : "Sign Up"}
+        </Button>
       </form>
     </div>
   );
