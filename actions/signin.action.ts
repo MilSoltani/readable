@@ -2,6 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { generateAccessToken, setAuthCookies } from "@/lib/auth";
 import { usersRepository } from "@/repositories/users.repository";
 import {
   type SigninCredentials,
@@ -42,6 +43,13 @@ export async function signinAction(signCredentials: SigninCredentials) {
         message: "Invalid credentials",
       };
     }
+
+    const accessToken = await generateAccessToken({
+      sub: user.id,
+      email: user.email,
+    });
+
+    await setAuthCookies(accessToken);
 
     const { password, ...sanitizedUser } = user;
 

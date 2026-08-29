@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { generateAccessToken, setAuthCookies } from "@/lib/auth";
 import { usersRepository } from "@/repositories/users.repository";
 import {
   type CreateUserPayload,
@@ -19,6 +20,13 @@ export async function signupAction(data: CreateUserPayload) {
     }
 
     const user = await usersRepository.createUser(parsedData.data);
+
+    const accessToken = await generateAccessToken({
+      sub: user.id,
+      email: user.email,
+    });
+
+    await setAuthCookies(accessToken);
 
     const { password: _, ...sanitizedUser } = user;
 
