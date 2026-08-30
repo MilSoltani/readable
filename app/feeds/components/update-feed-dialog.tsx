@@ -80,10 +80,10 @@ export function UpdateFeedDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Update Feed</DialogTitle>
+          <DialogTitle>Edit Feed</DialogTitle>
           {feed && (
             <DialogDescription>
-              Update details for <strong>{feed.title || feed.url}</strong>
+              Edit details for <strong>{feed.title || feed.url}</strong>
             </DialogDescription>
           )}
         </DialogHeader>

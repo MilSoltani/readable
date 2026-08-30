@@ -77,7 +77,7 @@ export function FeedsTable({
                     disabled={!isOwner}
                     className={!isOwner ? "cursor-not-allowed" : ""}
                   >
-                    Update
+                    Edit
                   </Button>
                   <Button
                     variant="destructive"

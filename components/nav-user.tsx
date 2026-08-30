@@ -21,17 +21,10 @@ import { useAuth } from "@/context/auth-context";
 import { getInitials } from "@/util/get-initials";
 import { ModeToggle } from "./mode-toggle";
 
-export function NavUser({
-  user: externalUser,
-}: {
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-  };
-}) {
-  const { user, setUser } = useAuth();
+export function NavUser() {
   const { isMobile } = useSidebar();
+  const { user, setUser } = useAuth();
+  if (!user) return null;
 
   const handleLogout = async () => {
     try {
@@ -42,10 +35,6 @@ export function NavUser({
       console.error("Logout failed:", error);
     }
   };
-
-  const displayUser = user || externalUser;
-  const displayName = displayUser?.name || externalUser?.name || "User";
-  const displayEmail = displayUser?.email || externalUser?.email || "";
 
   return (
     <SidebarMenu>
@@ -58,12 +47,12 @@ export function NavUser({
           >
             <Avatar>
               <AvatarFallback className="text-md">
-                {displayName ? getInitials(displayName) : "U"}
+                {user.name ? getInitials(user.name) : "U"}
               </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{displayName}</span>
-              <span className="truncate text-xs">{displayEmail}</span>
+              <span className="truncate font-medium">{user.name}</span>
+              <span className="truncate text-xs">{user.email}</span>
             </div>
             <ChevronRight className="ml-auto size-4" />
           </DropdownMenuTrigger>
@@ -76,12 +65,12 @@ export function NavUser({
             <div className="flex items-center gap-2 p-2">
               <Avatar className="h-10 w-10">
                 <AvatarFallback className="text-lg">
-                  {displayName ? getInitials(displayName) : "U"}
+                  {user.name ? getInitials(user.name) : "U"}
                 </AvatarFallback>
               </Avatar>
               <div>
-                <p className="text-sm font-medium">{displayName}</p>
-                <p className="text-xs text-muted-foreground">{displayEmail}</p>
+                <p className="text-sm font-medium">{user.name}</p>
+                <p className="text-xs text-muted-foreground">{user.email}</p>
               </div>
             </div>
             <DropdownMenuSeparator />
