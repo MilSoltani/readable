@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/context/auth-context";
 import { getInitials } from "@/util/get-initials";
+import { ModeToggle } from "./mode-toggle";
 
 export function NavbarClient() {
   const pathname = usePathname();
@@ -66,10 +67,12 @@ export function NavbarClient() {
         </div>
 
         <div className="ml-auto flex items-center gap-2">
+          <ModeToggle />
+
           {user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-2 px-2 py-1.5 h-9 rounded-lg border border-transparent hover:bg-muted/50 text-sm font-medium whitespace-nowrap transition-all outline-none select-none">
-                <Avatar className="h-8 w-8">
+              <DropdownMenuTrigger className="flex items-center gap-3 px-2 py-1.5 h-9 rounded-lg border border-transparent hover:bg-muted/50 text-sm font-medium whitespace-nowrap transition-all outline-none select-none">
+                <Avatar size="sm" className="h-8 w-8">
                   <AvatarFallback className="text-sm">
                     {user.name ? getInitials(user.name) : "U"}
                   </AvatarFallback>
@@ -95,7 +98,7 @@ export function NavbarClient() {
                 </div>
                 <DropdownMenuSeparator />
                 <Link href="/profile">
-                  <DropdownMenuItem className="flex items-center gap-2">
+                  <DropdownMenuItem className="flex items-center gap-2 cursor-pointer">
                     <User className="h-4 w-4" />
                     <span>Profile</span>
                   </DropdownMenuItem>
@@ -103,7 +106,7 @@ export function NavbarClient() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   onClick={handleLogout}
-                  className="flex items-center gap-2 text-destructive focus:text-destructive"
+                  className="flex items-center gap-2 text-destructive focus:text-destructive cursor-pointer"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>Sign out</span>
