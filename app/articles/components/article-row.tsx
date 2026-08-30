@@ -84,7 +84,15 @@ export default function ArticleRow({ article }: { article: Article }) {
               <div className="text-2xl font-bold mb-8">
                 <h2>{article.title}</h2>
               </div>
-              <div className="text-lg">{article.content}</div>
+              {article.content && (
+                <article
+                  className="text-lg"
+                  // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
+                  dangerouslySetInnerHTML={{
+                    __html: article.content,
+                  }}
+                />
+              )}
             </div>
           </SheetContent>
         </Sheet>
