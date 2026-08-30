@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, LogIn, LogOut, Settings } from "lucide-react";
+import { ChevronDown, LogIn, LogOut, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logoutAction } from "@/actions/auth/signout.action";
@@ -34,7 +34,7 @@ export function NavbarClient() {
     pathname === path || pathname.startsWith(`${path}/`);
 
   return (
-    <nav className="bg-card border-b sticky top-0 z-50">
+    <nav className="bg-card border-b sticky top-0 z-50 shadow-xs">
       <div className="mx-auto flex h-14 max-w-6xl items-center px-4">
         <Link href="/" className="text-lg font-bold tracking-tight">
           Readable
@@ -94,10 +94,10 @@ export function NavbarClient() {
                   </div>
                 </div>
                 <DropdownMenuSeparator />
-                <Link href="/settings">
+                <Link href="/profile">
                   <DropdownMenuItem className="flex items-center gap-2">
-                    <Settings className="h-4 w-4" />
-                    <span>Settings</span>
+                    <User className="h-4 w-4" />
+                    <span>Profile</span>
                   </DropdownMenuItem>
                 </Link>
                 <DropdownMenuSeparator />
