@@ -16,6 +16,7 @@ const labels: Record<string, string> = {
   "/auth/reset-password": "Reset Password",
   "/profile": "Profile",
   "/users": "Users",
+  "/feeds": "Feeds",
 };
 
 export function AppBreadcrumb() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, Users } from "lucide-react";
+import { LayoutDashboard, Rss, Users } from "lucide-react";
 import type * as React from "react";
 import { AppTitle } from "@/components/app-title";
 import { NavMain } from "@/components/nav-main";
@@ -29,6 +29,11 @@ const data = {
       title: "Users",
       url: "/users",
       icon: <Users />,
+    },
+    {
+      title: "Feeds",
+      url: "/feeds",
+      icon: <Rss />,
     },
   ],
 };

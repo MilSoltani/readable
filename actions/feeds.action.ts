@@ -80,12 +80,12 @@ export async function createFeedAction(
     return {
       success: true,
       feed,
-      message: "Feed created successfully",
+      message: "Feed added successfully",
     };
   } catch (error) {
     return {
       success: false,
-      message: error instanceof Error ? error.message : "Failed to create feed",
+      message: error instanceof Error ? error.message : "Failed to add feed",
     };
   }
 }
