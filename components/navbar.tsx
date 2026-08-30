@@ -3,7 +3,7 @@
 import { ChevronDown, LogIn, LogOut, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,37 +14,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function Navbar() {
-  const pathname = usePathname();
-  const [user, setUser] = useState<{
-    name?: string;
+interface NavbarClientProps {
+  initialUser: {
+    id: string;
     email: string;
+    name: string | null;
     isAdmin: boolean;
-  } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  } | null;
+}
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const response = await fetch("/api/user");
-        if (response.ok) {
-          const data = await response.json();
-          setUser({
-            email: data.email || "",
-            name: data.name,
-            isAdmin: data.isAdmin || false,
-          });
-        } else {
-          setUser(null);
-        }
-      } catch {
-        setUser(null);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchUser();
-  }, []);
+export function NavbarClient({ initialUser }: NavbarClientProps) {
+  const pathname = usePathname();
+  const [user, setUser] = useState(initialUser);
 
   const handleLogout = async () => {
     try {
@@ -60,23 +41,6 @@ export function Navbar() {
 
   const isActive = (path: string) =>
     pathname === path || pathname.startsWith(`${path}/`);
-
-  if (isLoading) {
-    return (
-      <nav className="bg-card border-b">
-        <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
-          <Link href="/" className="text-lg font-bold tracking-tight">
-            Readable
-          </Link>
-          <div className="ml-auto">
-            <Button variant="ghost" size="sm" disabled>
-              Loading...
-            </Button>
-          </div>
-        </div>
-      </nav>
-    );
-  }
 
   return (
     <nav className="bg-card border-b sticky top-0 z-50">

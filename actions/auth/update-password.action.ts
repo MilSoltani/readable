@@ -1,7 +1,6 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { redirect } from "next/navigation";
 
 import { requireAuth } from "@/lib/auth";
 import { usersRepository } from "@/repositories/users.repository";

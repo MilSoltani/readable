@@ -1,6 +1,6 @@
 "use server";
 
-import crypto from "crypto";
+import crypto from "node:crypto";
 import { env } from "@/lib/env";
 import { mailer } from "@/lib/mailer";
 import { usersRepository } from "@/repositories/users.repository";

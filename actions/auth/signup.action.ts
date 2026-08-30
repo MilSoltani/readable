@@ -33,6 +33,7 @@ export async function signupAction(
   const accessToken = await generateAccessToken({
     sub: user.id,
     email: user.email,
+    name: user.name,
     isAdmin: user.isAdmin,
   });
 

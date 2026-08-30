@@ -9,6 +9,7 @@ const key = new TextEncoder().encode(secretKey);
 export interface UserJWTPayload extends JWTPayload {
   sub: string;
   email: string;
+  name?: string;
   isAdmin: boolean;
 }
 
