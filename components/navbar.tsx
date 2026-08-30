@@ -4,6 +4,7 @@ import { ChevronDown, LogIn, LogOut, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { logoutAction } from "@/actions/auth/signout.action";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,11 +30,9 @@ export function NavbarClient({ initialUser }: NavbarClientProps) {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("/auth/signout", { method: "POST" });
-      if (response.ok) {
-        setUser(null);
-        window.location.href = "/";
-      }
+      await logoutAction();
+      setUser(null);
+      window.location.href = "/";
     } catch (error) {
       console.error("Logout failed:", error);
     }
