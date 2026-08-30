@@ -24,7 +24,6 @@ export function ArticlesTable({ articles, loading }: ArticlesTableProps) {
     <Table>
       <TableHeader className="bg-muted">
         <TableRow>
-          <TableHead className="w-[48px]"></TableHead>
           <TableHead>Latest Articles</TableHead>
         </TableRow>
       </TableHeader>
