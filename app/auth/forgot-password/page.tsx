@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 
-import { forgotPasswordAction } from "@/actions/forgot-password.action";
+import { forgotPasswordAction } from "@/actions/auth/forgot-password.action";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";

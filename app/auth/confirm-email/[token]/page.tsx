@@ -2,7 +2,7 @@
 
 import { use, useActionState } from "react";
 
-import { confirmEmailAction } from "@/actions/confirm-email.action";
+import { confirmEmailAction } from "@/actions/auth/confirm-email.action";
 import { Button } from "@/components/ui/button";
 
 export default function ConfirmEmailPage({

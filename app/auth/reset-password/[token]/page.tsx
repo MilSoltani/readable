@@ -2,7 +2,7 @@
 
 import { use, useActionState } from "react";
 
-import { resetPasswordAction } from "@/actions/reset-password.action";
+import { resetPasswordAction } from "@/actions/auth/reset-password.action";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";

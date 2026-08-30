@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { updateEmailAction } from "@/actions/update-email.action";
-import { updatePasswordAction } from "@/actions/update-password.action";
+import { updateEmailAction } from "@/actions/auth/update-email.action";
+import { updatePasswordAction } from "@/actions/auth/update-password.action";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";

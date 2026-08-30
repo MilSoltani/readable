@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 
-import { signupAction } from "@/actions/signup.action";
+import { signupAction } from "@/actions/auth/signup.action";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
