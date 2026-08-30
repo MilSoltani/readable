@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { getUserAction } from "@/actions/auth/get-user.action";
 import { NavbarClient } from "@/components/navbar";
+import { AuthProvider } from "@/context/auth-context";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -30,8 +31,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NavbarClient initialUser={user} />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4">{children}</main>
+        <AuthProvider initialUser={user}>
+          <NavbarClient />
+          <main className="flex-1 w-full max-w-7xl mx-auto px-4">
+            {children}
+          </main>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,7 +1,6 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { redirect } from "next/navigation";
 
 import { generateAccessToken, setAuthCookies } from "@/lib/auth";
 import { usersRepository } from "@/repositories/users.repository";
@@ -58,5 +57,8 @@ export async function signinAction(
 
   await setAuthCookies(accessToken);
 
-  redirect("/");
+  return {
+    success: true,
+    message: "Logged in successfully",
+  };
 }

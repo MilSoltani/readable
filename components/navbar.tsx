@@ -3,7 +3,6 @@
 import { ChevronDown, LogIn, LogOut, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { logoutAction } from "@/actions/auth/signout.action";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -14,19 +13,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/context/auth-context";
 
-interface NavbarClientProps {
-  initialUser: {
-    id: string;
-    email: string;
-    name: string | null;
-    isAdmin: boolean;
-  } | null;
-}
-
-export function NavbarClient({ initialUser }: NavbarClientProps) {
+export function NavbarClient() {
   const pathname = usePathname();
-  const [user, setUser] = useState(initialUser);
+  const { user, setUser } = useAuth();
 
   const handleLogout = async () => {
     try {
