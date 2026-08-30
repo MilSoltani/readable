@@ -1,26 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useActionState, useEffect } from "react";
-import { getUserAction } from "@/actions/auth/get-user.action";
+import { useActionState } from "react";
 import { signinAction } from "@/actions/auth/signin.action";
 import { Button } from "@/components/ui/button";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useAuth } from "@/context/auth-context";
 
 export default function SigninForm() {
-  const router = useRouter();
-  const { setUser } = useAuth();
   const [state, formAction, isPending] = useActionState(signinAction, null);
-
-  useEffect(() => {
-    if (state?.success) {
-      getUserAction().then(setUser);
-      router.push("/");
-    }
-  }, [state, router, setUser]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
