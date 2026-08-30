@@ -17,13 +17,6 @@ interface UsersTableProps {
   loading: boolean;
   onToggleAdmin: (user: User, isAdmin: boolean) => void;
   onDelete: (user: User) => void;
-}
-
-interface UsersTableProps {
-  users: User[];
-  loading: boolean;
-  onToggleAdmin: (user: User, isAdmin: boolean) => void;
-  onDelete: (user: User) => void;
   currentUserId: string;
 }
 
@@ -42,9 +35,8 @@ export function UsersTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>ID</TableHead>
-          <TableHead>Email</TableHead>
           <TableHead>Name</TableHead>
+          <TableHead>Email</TableHead>
           <TableHead>Admin</TableHead>
           <TableHead>Actions</TableHead>
         </TableRow>
@@ -52,9 +44,8 @@ export function UsersTable({
       <TableBody>
         {users.map((user) => (
           <TableRow key={user.id}>
-            <TableCell className="max-w-[200px] truncate">{user.id}</TableCell>
-            <TableCell>{user.email}</TableCell>
             <TableCell>{user.name}</TableCell>
+            <TableCell>{user.email}</TableCell>
             <TableCell>
               <Switch
                 checked={user.isAdmin}
