@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, LogOut, User } from "lucide-react";
+import { ChevronRight, LogOut, User } from "lucide-react";
 import Link from "next/link";
 import { logoutAction } from "@/actions/auth/signout.action";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -57,7 +57,7 @@ export function NavUser({
             }
           >
             <Avatar>
-              <AvatarFallback className="text-lg">
+              <AvatarFallback className="text-md">
                 {displayName ? getInitials(displayName) : "U"}
               </AvatarFallback>
             </Avatar>
@@ -65,7 +65,7 @@ export function NavUser({
               <span className="truncate font-medium">{displayName}</span>
               <span className="truncate text-xs">{displayEmail}</span>
             </div>
-            <ChevronDown className="ml-auto size-4" />
+            <ChevronRight className="ml-auto size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-56"
