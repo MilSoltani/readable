@@ -35,7 +35,7 @@ export function UsersTable({
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className="bg-muted">
         <TableRow>
           <TableHead></TableHead>
           <TableHead>Name</TableHead>

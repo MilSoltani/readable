@@ -5,7 +5,6 @@ import {
   getAllUsersAction,
   toggleAdminAction,
 } from "@/actions/admin/users.action";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { User } from "@/schemas/users.schema";
 import { DeleteUserDialog } from "./components/delete-user-dialog";
 import { UsersTable } from "./components/users-table";
@@ -48,27 +47,22 @@ export default function UsersPageClient({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Users list</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <UsersTable
-          users={users}
-          loading={loading}
-          onToggleAdmin={handleToggleAdmin}
-          onDelete={handleOpenDeleteDialog}
-          currentUserId={currentUserId}
-        />
+    <>
+      <UsersTable
+        users={users}
+        loading={loading}
+        onToggleAdmin={handleToggleAdmin}
+        onDelete={handleOpenDeleteDialog}
+        currentUserId={currentUserId}
+      />
 
-        <DeleteUserDialog
-          open={isDeleteDialogOpen}
-          onOpenChange={setIsDeleteDialogOpen}
-          user={selectedUser}
-          onSuccess={loadUsers}
-          currentUserId={currentUserId}
-        />
-      </CardContent>
-    </Card>
+      <DeleteUserDialog
+        open={isDeleteDialogOpen}
+        onOpenChange={setIsDeleteDialogOpen}
+        user={selectedUser}
+        onSuccess={loadUsers}
+        currentUserId={currentUserId}
+      />
+    </>
   );
 }
