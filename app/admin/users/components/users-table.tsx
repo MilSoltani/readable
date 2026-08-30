@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import {
   Table,
   TableBody,
@@ -16,6 +17,7 @@ interface UsersTableProps {
   loading: boolean;
   onEdit: (user: User) => void;
   onDelete: (user: User) => void;
+  onToggleAdmin: (user: User, isAdmin: boolean) => void;
 }
 
 export function UsersTable({
@@ -23,6 +25,7 @@ export function UsersTable({
   loading,
   onEdit,
   onDelete,
+  onToggleAdmin,
 }: UsersTableProps) {
   if (loading) {
     return <p>Loading...</p>;
@@ -35,6 +38,7 @@ export function UsersTable({
           <TableHead>ID</TableHead>
           <TableHead>Email</TableHead>
           <TableHead>Name</TableHead>
+          <TableHead>Admin</TableHead>
           <TableHead>Actions</TableHead>
         </TableRow>
       </TableHeader>
@@ -44,6 +48,12 @@ export function UsersTable({
             <TableCell className="max-w-[200px] truncate">{user.id}</TableCell>
             <TableCell>{user.email}</TableCell>
             <TableCell>{user.name}</TableCell>
+            <TableCell>
+              <Switch
+                checked={user.isAdmin}
+                onCheckedChange={(checked) => onToggleAdmin(user, checked)}
+              />
+            </TableCell>
             <TableCell className="flex gap-2">
               <Button variant="outline" size="sm" onClick={() => onEdit(user)}>
                 Edit

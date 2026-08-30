@@ -74,6 +74,7 @@ export async function updateUserAction(
     const parsedData = updateUserSchema.safeParse({
       email: formData.get("email"),
       name: formData.get("name"),
+      isAdmin: formData.get("isAdmin"),
     });
 
     if (!parsedData.success) {
@@ -103,6 +104,37 @@ export async function updateUserAction(
       success: false,
       message:
         _error instanceof Error ? _error.message : "Failed to update user",
+    };
+  }
+}
+
+export async function toggleAdminAction(
+  id: string,
+  isAdmin: boolean,
+): Promise<UserActionResponse> {
+  try {
+    const user = await usersRepository.updateUser(id, { isAdmin });
+    revalidatePath("/admin/users");
+
+    if (!user) {
+      return {
+        success: false,
+        message: "User not found",
+      };
+    }
+
+    return {
+      success: true,
+      user,
+      message: "User admin status updated successfully",
+    };
+  } catch (_error) {
+    return {
+      success: false,
+      message:
+        _error instanceof Error
+          ? _error.message
+          : "Failed to update admin status",
     };
   }
 }

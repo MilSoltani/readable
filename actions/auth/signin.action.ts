@@ -52,6 +52,7 @@ export async function signinAction(
   const accessToken = await generateAccessToken({
     sub: user.id,
     email: user.email,
+    isAdmin: user.isAdmin,
   });
 
   await setAuthCookies(accessToken);

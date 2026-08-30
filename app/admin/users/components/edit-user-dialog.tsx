@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import type { User } from "@/schemas/users.schema";
 
 interface EditUserDialogProps {
@@ -31,6 +32,7 @@ export function EditUserDialog({
   const [formData, setFormData] = useState({
     email: user?.email || "",
     name: user?.name || "",
+    isAdmin: user?.isAdmin || false,
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -40,15 +42,23 @@ export function EditUserDialog({
     });
   };
 
+  const handleAdminToggle = (checked: boolean) => {
+    setFormData({
+      ...formData,
+      isAdmin: checked,
+    });
+  };
+
   const handleClose = () => {
     onOpenChange(false);
-    setFormData({ email: "", name: "" });
+    setFormData({ email: "", name: "", isAdmin: false });
   };
 
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
     const form = new FormData(e.currentTarget as HTMLFormElement);
+    form.append("isAdmin", String(formData.isAdmin));
     const result = await updateUserAction(user.id, null, form);
     if (result.success) {
       handleClose();
@@ -86,6 +96,17 @@ export function EditUserDialog({
                 value={formData.name}
                 onChange={handleInputChange}
                 required
+              />
+            </FieldContent>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="isAdmin">Admin</FieldLabel>
+            <FieldContent>
+              <Switch
+                id="isAdmin"
+                name="isAdmin"
+                checked={formData.isAdmin}
+                onCheckedChange={handleAdminToggle}
               />
             </FieldContent>
           </Field>

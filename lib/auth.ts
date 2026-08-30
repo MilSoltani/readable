@@ -5,6 +5,12 @@ import { env } from "./env";
 const secretKey = env.JWT_SECRET;
 const key = new TextEncoder().encode(secretKey);
 
+export interface UserJWTPayload extends JWTPayload {
+  sub: string;
+  email: string;
+  isAdmin: boolean;
+}
+
 export async function generateAccessToken(
   payload: JWTPayload,
 ): Promise<string> {
@@ -17,10 +23,10 @@ export async function generateAccessToken(
 
 export async function verifyAccessToken(
   token: string,
-): Promise<JWTPayload | null> {
+): Promise<UserJWTPayload | null> {
   try {
     const verified = await jwtVerify(token, key);
-    return verified.payload as JWTPayload;
+    return verified.payload as UserJWTPayload;
   } catch {
     return null;
   }
@@ -32,7 +38,7 @@ export async function getTokenFromCookies(): Promise<string | null> {
   return token?.value || null;
 }
 
-export async function getCurrentUser(): Promise<JWTPayload | null> {
+export async function getCurrentUser(): Promise<UserJWTPayload | null> {
   const token = await getTokenFromCookies();
   if (!token) return null;
 

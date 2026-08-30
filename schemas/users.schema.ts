@@ -5,6 +5,7 @@ export const userSchema = z.object({
   email: z.email().max(255),
   name: z.string().min(1).max(255),
   password: z.string().min(8),
+  isAdmin: z.boolean().default(false),
   newEmail: z.string().email().max(255).nullable().optional(),
   resetToken: z.string().nullable().optional(),
   resetTokenExpires: z.date().nullable().optional(),
@@ -18,6 +19,7 @@ export const createUserSchema = userSchema.pick({
   email: true,
   name: true,
   password: true,
+  isAdmin: true,
 });
 
 export const updateUserSchema = createUserSchema

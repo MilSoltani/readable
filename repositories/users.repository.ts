@@ -41,6 +41,7 @@ export const usersRepository = {
         email: data.email,
         name: data.name,
         password: passwordHash,
+        isAdmin: data.isAdmin ?? false,
       })
       .returning();
 
@@ -49,7 +50,7 @@ export const usersRepository = {
 
   updateUser: async (
     id: string,
-    data: Partial<Pick<User, "email" | "name">>,
+    data: Partial<Pick<User, "email" | "name" | "isAdmin">>,
   ): Promise<User | null> => {
     const [user] = await database
       .update(usersTable)
