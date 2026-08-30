@@ -13,5 +13,9 @@ export async function GET() {
     return NextResponse.json({ error: "User not found" }, { status: 404 });
   }
 
-  return NextResponse.json({ name: dbUser.name });
+  return NextResponse.json({
+    name: dbUser.name,
+    email: dbUser.email,
+    isAdmin: user.isAdmin,
+  });
 }
