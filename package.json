@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "worker:feeds": "tsx --env-file=./.env workers/feed-worker.ts",
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
