@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/context/auth-context";
+import { getInitials } from "@/util/get-initials";
 
 export function NavbarClient() {
   const pathname = usePathname();
@@ -70,7 +71,7 @@ export function NavbarClient() {
               <DropdownMenuTrigger className="flex items-center gap-2 px-2 py-1.5 h-9 rounded-lg border border-transparent hover:bg-muted/50 text-sm font-medium whitespace-nowrap transition-all outline-none select-none">
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="text-sm">
-                    {user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                    {user.name ? getInitials(user.name) : "U"}
                   </AvatarFallback>
                 </Avatar>
                 <span className="hidden sm:inline text-sm font-medium">
@@ -82,7 +83,7 @@ export function NavbarClient() {
                 <div className="flex items-center gap-2 p-2">
                   <Avatar className="h-10 w-10">
                     <AvatarFallback className="text-lg">
-                      {user.name ? user.name.charAt(0).toUpperCase() : "U"}
+                      {user.name ? getInitials(user.name) : "U"}
                     </AvatarFallback>
                   </Avatar>
                   <div>

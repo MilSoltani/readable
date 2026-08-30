@@ -1,5 +1,6 @@
 "use client";
 
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -11,6 +12,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { User } from "@/schemas/users.schema";
+import { getInitials } from "@/util/get-initials";
 
 interface UsersTableProps {
   users: User[];
@@ -35,25 +37,34 @@ export function UsersTable({
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead></TableHead>
           <TableHead>Name</TableHead>
           <TableHead>Email</TableHead>
-          <TableHead>Admin</TableHead>
-          <TableHead>Actions</TableHead>
+          <TableHead className="text-right w-10">Admin</TableHead>
+          <TableHead className="text-right w-25">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {users.map((user) => (
           <TableRow key={user.id}>
+            <TableCell className="w-16">
+              <Avatar className="h-8 w-8">
+                <AvatarFallback className="text-sm">
+                  {user.name ? getInitials(user.name) : "U"}{" "}
+                </AvatarFallback>
+              </Avatar>
+            </TableCell>
+
             <TableCell>{user.name}</TableCell>
             <TableCell>{user.email}</TableCell>
-            <TableCell>
+            <TableCell className="text-right">
               <Switch
                 checked={user.isAdmin}
                 onCheckedChange={(checked) => onToggleAdmin(user, checked)}
                 disabled={user.id === currentUserId}
               />
             </TableCell>
-            <TableCell>
+            <TableCell className="text-right">
               <Button
                 variant="destructive"
                 size="sm"
