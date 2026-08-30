@@ -63,7 +63,7 @@ export function Navbar() {
 
   if (isLoading) {
     return (
-      <nav className="bg-background/80 backdrop-blur-sm border-b">
+      <nav className="bg-card border-b">
         <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
           <Link href="/" className="text-lg font-bold tracking-tight">
             Readable
@@ -79,7 +79,7 @@ export function Navbar() {
   }
 
   return (
-    <nav className="bg-background/80 backdrop-blur-sm border-b sticky top-0 z-50">
+    <nav className="bg-card border-b sticky top-0 z-50">
       <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
         <Link href="/" className="text-lg font-bold tracking-tight">
           Readable
