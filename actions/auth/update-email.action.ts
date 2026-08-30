@@ -3,7 +3,7 @@
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth";
+import { requireAuth } from "@/lib/auth";
 import { env } from "@/lib/env";
 import { mailer } from "@/lib/mailer";
 import { usersRepository } from "@/repositories/users.repository";
@@ -13,8 +13,7 @@ export async function updateEmailAction(
   _prevState: { success: boolean; message: string } | null,
   formData: FormData,
 ): Promise<{ success: boolean; message: string }> {
-  const user = await getCurrentUser();
-  if (!user || typeof user.sub !== "string") redirect("/auth/signin");
+  const user = await requireAuth();
 
   const currentPassword = formData.get("currentPassword") as string;
   const newEmail = formData.get("newEmail") as string;
@@ -78,7 +77,7 @@ export async function updateEmailAction(
     expires,
   );
 
-  const confirmUrl = `http://localhost:3000/auth/confirm-email/${token}`;
+  const confirmUrl = `${env.APP_URL}/auth/confirm-email/${token}`;
 
   await mailer.sendMail({
     from: env.SMTP_FROM,

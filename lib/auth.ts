@@ -1,5 +1,6 @@
 import { type JWTPayload, jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { env } from "./env";
 
 const secretKey = env.JWT_SECRET;
@@ -43,6 +44,22 @@ export async function getCurrentUser(): Promise<UserJWTPayload | null> {
   if (!token) return null;
 
   return verifyAccessToken(token);
+}
+
+export async function requireAdmin(): Promise<UserJWTPayload> {
+  const user = await getCurrentUser();
+  if (!user || !user.isAdmin) {
+    redirect("/auth/signin");
+  }
+  return user;
+}
+
+export async function requireAuth(): Promise<UserJWTPayload> {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/auth/signin");
+  }
+  return user;
 }
 
 export async function setAuthCookies(accessToken: string) {

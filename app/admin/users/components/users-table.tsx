@@ -19,11 +19,20 @@ interface UsersTableProps {
   onDelete: (user: User) => void;
 }
 
+interface UsersTableProps {
+  users: User[];
+  loading: boolean;
+  onToggleAdmin: (user: User, isAdmin: boolean) => void;
+  onDelete: (user: User) => void;
+  currentUserId: string;
+}
+
 export function UsersTable({
   users,
   loading,
   onToggleAdmin,
   onDelete,
+  currentUserId,
 }: UsersTableProps) {
   if (loading) {
     return <p>Loading...</p>;
@@ -50,6 +59,7 @@ export function UsersTable({
               <Switch
                 checked={user.isAdmin}
                 onCheckedChange={(checked) => onToggleAdmin(user, checked)}
+                disabled={user.id === currentUserId}
               />
             </TableCell>
             <TableCell>
@@ -57,6 +67,10 @@ export function UsersTable({
                 variant="destructive"
                 size="sm"
                 onClick={() => onDelete(user)}
+                disabled={user.id === currentUserId}
+                className={
+                  user.id === currentUserId ? "cursor-not-allowed" : ""
+                }
               >
                 Delete
               </Button>

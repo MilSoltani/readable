@@ -35,7 +35,7 @@ export async function forgotPasswordAction(
 
   await usersRepository.setResetToken(user.email, token, expires);
 
-  const resetUrl = `http://localhost:3000/auth/reset-password/${token}`;
+  const resetUrl = `${env.APP_URL}/auth/reset-password/${token}`;
 
   await mailer.sendMail({
     from: env.SMTP_FROM,

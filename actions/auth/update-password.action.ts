@@ -3,7 +3,7 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 
-import { getCurrentUser } from "@/lib/auth";
+import { requireAuth } from "@/lib/auth";
 import { usersRepository } from "@/repositories/users.repository";
 import { updatePasswordSchema } from "@/schemas/auth.schema";
 
@@ -11,8 +11,7 @@ export async function updatePasswordAction(
   _prevState: { success: boolean; message: string } | null,
   formData: FormData,
 ): Promise<{ success: boolean; message: string }> {
-  const user = await getCurrentUser();
-  if (!user || typeof user.sub !== "string") redirect("/auth/signin");
+  const user = await requireAuth();
 
   const currentPassword = formData.get("currentPassword") as string;
   const newPassword = formData.get("newPassword") as string;

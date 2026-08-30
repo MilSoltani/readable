@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
 import { usersRepository } from "@/repositories/users.repository";
 import type { User } from "@/schemas/users.schema";
 
@@ -12,6 +13,7 @@ export type UserActionResponse = {
 };
 
 export async function getAllUsersAction(): Promise<UserActionResponse> {
+  await requireAdmin();
   try {
     const users = await usersRepository.findAllUsers();
     return {
@@ -30,6 +32,13 @@ export async function toggleAdminAction(
   id: string,
   isAdmin: boolean,
 ): Promise<UserActionResponse> {
+  const admin = await requireAdmin();
+  if (admin.sub === id) {
+    return {
+      success: false,
+      message: "Cannot modify your own admin status",
+    };
+  }
   try {
     const user = await usersRepository.updateUser(id, { isAdmin });
     revalidatePath("/admin/users");
@@ -60,6 +69,13 @@ export async function toggleAdminAction(
 export async function deleteUserAction(
   id: string,
 ): Promise<UserActionResponse> {
+  const admin = await requireAdmin();
+  if (admin.sub === id) {
+    return {
+      success: false,
+      message: "Cannot delete your own account",
+    };
+  }
   try {
     const user = await usersRepository.deleteUser(id);
     revalidatePath("/admin/users");

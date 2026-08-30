@@ -17,6 +17,7 @@ interface DeleteUserDialogProps {
   onOpenChange: (open: boolean) => void;
   user: User | null;
   onSuccess: () => Promise<void>;
+  currentUserId: string;
 }
 
 export function DeleteUserDialog({
@@ -24,6 +25,7 @@ export function DeleteUserDialog({
   onOpenChange,
   user,
   onSuccess,
+  currentUserId,
 }: DeleteUserDialogProps) {
   const handleClose = () => {
     onOpenChange(false);
@@ -37,6 +39,8 @@ export function DeleteUserDialog({
       await onSuccess();
     }
   };
+
+  const isCurrentUser = user?.id === currentUserId;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -53,7 +57,13 @@ export function DeleteUserDialog({
           <Button type="button" variant="outline" onClick={handleClose}>
             Cancel
           </Button>
-          <Button type="button" variant="destructive" onClick={handleDelete}>
+          <Button
+            type="button"
+            variant="destructive"
+            onClick={handleDelete}
+            disabled={isCurrentUser}
+            className={isCurrentUser ? "cursor-not-allowed" : ""}
+          >
             Delete
           </Button>
         </DialogFooter>

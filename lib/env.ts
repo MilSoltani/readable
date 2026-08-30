@@ -8,6 +8,7 @@ const envSchema = z.object({
   DB_PASS: z.string(),
   DB_SSL: z.string().transform((val) => val === "true"),
   JWT_SECRET: z.string(),
+  APP_URL: z.url(),
   SMTP_HOST: z.string(),
   SMTP_PORT: z.coerce.number().int().positive(),
   SMTP_SECURE: z.stringbool().default(false),
