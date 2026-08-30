@@ -14,50 +14,50 @@ export function UpdateEmailForm() {
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold text-center">Update Email</h1>
+    <form action={formAction} className="flex items-end gap-4">
+      <div className="flex-1 grid grid-cols-2 gap-4">
+        <Field>
+          <FieldLabel>
+            <Label>Current Password</Label>
+          </FieldLabel>
+          <FieldContent>
+            <Input
+              type="password"
+              name="currentPassword"
+              placeholder="Current Password"
+              required
+            />
+          </FieldContent>
+        </Field>
+
+        <Field>
+          <FieldLabel>
+            <Label>New Email</Label>
+          </FieldLabel>
+          <FieldContent>
+            <Input
+              type="email"
+              name="newEmail"
+              placeholder="New Email"
+              required
+            />
+          </FieldContent>
+        </Field>
+      </div>
+
+      <Button type="submit" disabled={isPending}>
+        {isPending ? "Sending..." : "Update"}
+      </Button>
 
       {state?.message && (
         <p
-          className={`text-center text-sm ${
+          className={`text-sm ${
             state.success ? "text-green-500" : "text-red-500"
           }`}
         >
           {state.message}
         </p>
       )}
-
-      <Field>
-        <FieldLabel>
-          <Label>Current Password</Label>
-        </FieldLabel>
-        <FieldContent>
-          <Input
-            type="password"
-            name="currentPassword"
-            placeholder="Current Password"
-            required
-          />
-        </FieldContent>
-      </Field>
-
-      <Field>
-        <FieldLabel>
-          <Label>New Email</Label>
-        </FieldLabel>
-        <FieldContent>
-          <Input
-            type="email"
-            name="newEmail"
-            placeholder="New Email"
-            required
-          />
-        </FieldContent>
-      </Field>
-
-      <Button type="submit" disabled={isPending}>
-        {isPending ? "Sending..." : "Update Email"}
-      </Button>
     </form>
   );
 }

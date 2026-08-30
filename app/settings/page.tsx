@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { getUserAction } from "@/actions/auth/get-user.action";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { UpdateEmailForm } from "./components/update-email-form";
 import { UpdateNameForm } from "./components/update-name-form";
 import { UpdatePasswordForm } from "./components/update-password-form";
@@ -20,18 +22,23 @@ export default function SettingsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="flex flex-col gap-8 w-80">
-        <UpdateNameForm currentName={currentName} />
+    <div className="min-h-screen bg-background p-4">
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle className="text-2xl">Settings</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-6">
+          <UpdateNameForm currentName={currentName} />
 
-        <div className="border-t border-border my-4" />
+          <Separator />
 
-        <UpdatePasswordForm />
+          <UpdatePasswordForm />
 
-        <div className="border-t border-border my-4" />
+          <Separator />
 
-        <UpdateEmailForm />
-      </div>
+          <UpdateEmailForm />
+        </CardContent>
+      </Card>
     </div>
   );
 }

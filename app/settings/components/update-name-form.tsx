@@ -21,40 +21,38 @@ export function UpdateNameForm({ currentName }: UpdateNameFormProps) {
   const [state, formAction, isPending] = useActionState(updateNameAction, null);
 
   return (
-    <form action={formAction} className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold text-center">Update Name</h1>
+    <form action={formAction} className="flex items-end gap-4">
+      <div className="flex-1">
+        <Field>
+          <FieldLabel>
+            <Label>Name</Label>
+          </FieldLabel>
+          <FieldContent>
+            <Input
+              type="text"
+              name="name"
+              placeholder="Name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </FieldContent>
+        </Field>
+      </div>
+
+      <Button type="submit" disabled={isPending}>
+        {isPending ? "Updating..." : "Update"}
+      </Button>
 
       {state?.message && (
         <p
-          className={`text-center text-sm ${
+          className={`text-sm ${
             state.success ? "text-green-500" : "text-red-500"
           }`}
         >
           {state.message}
         </p>
       )}
-
-      <Field>
-        <FieldLabel>
-          <Label>Name</Label>
-        </FieldLabel>
-        <FieldContent>
-          <Input
-            type="text"
-            name="name"
-            placeholder="Name"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </FieldContent>
-      </Field>
-
-      <input type="hidden" name="name" value={name} />
-
-      <Button type="submit" disabled={isPending}>
-        {isPending ? "Updating..." : "Update Name"}
-      </Button>
     </form>
   );
 }
