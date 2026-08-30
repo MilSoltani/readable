@@ -2,6 +2,7 @@ import Parser from "rss-parser";
 import { database } from "@/lib/database";
 import { articlesTable } from "@/lib/database/tables/articles.table";
 import { feedsTable } from "@/lib/database/tables/feeds.table";
+import { sanitize } from "@/lib/sanitizer";
 import type { Feed } from "@/schemas/feeds.schema";
 
 const parser = new Parser();
@@ -15,9 +16,7 @@ async function syncFeed(feed: Feed) {
     for (const item of parsed.items) {
       const guid = item.guid ?? item.link;
 
-      if (!guid || !item.title || !item.link) {
-        continue;
-      }
+      if (!guid || !item.title || !item.link) continue;
 
       await database
         .insert(articlesTable)
@@ -27,7 +26,7 @@ async function syncFeed(feed: Feed) {
           title: item.title,
           url: item.link,
           description: item.contentSnippet ?? null,
-          content: item.content ?? null,
+          content: item.content ? sanitize(item.content) : null,
           author: item.creator ?? null,
           publishedAt: item.isoDate ? new Date(item.isoDate) : null,
         })
@@ -44,12 +43,9 @@ async function syncFeed(feed: Feed) {
 
 async function run() {
   const allFeeds = await database.select().from(feedsTable);
-
   console.log(`Found ${allFeeds.length} feeds`);
 
-  for (const feed of allFeeds) {
-    await syncFeed(feed);
-  }
+  for (const feed of allFeeds) await syncFeed(feed);
 }
 
 run();

@@ -80,10 +80,13 @@ export default function ArticleRow({ article }: { article: Article }) {
               </div>
             </SheetHeader>
 
-            <div className="mx-auto max-w-prose">
-              <div className="text-2xl font-bold mb-8">
-                <h2>{article.title}</h2>
+            <div className="mx-auto w-full max-w-prose">
+              <div className="mb-8 text-2xl font-bold">
+                <a href={article.url} target="_blank">
+                  <h2>{article.title}</h2>
+                </a>
               </div>
+
               {article.content && (
                 <article
                   className="text-lg"
