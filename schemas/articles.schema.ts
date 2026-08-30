@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { feedSchema } from "./feeds.schema";
 
 export const articleSchema = z.object({
   id: z.uuid(),
@@ -11,6 +12,10 @@ export const articleSchema = z.object({
   author: z.string().nullable().optional(),
   publishedAt: z.date().nullable().optional(),
   createdAt: z.date(),
+  feed: feedSchema
+    .pick({ id: true, title: true, siteUrl: true, imageUrl: true })
+    .nullable()
+    .optional(),
 });
 
 export const createArticleSchema = articleSchema.pick({

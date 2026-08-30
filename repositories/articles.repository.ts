@@ -1,15 +1,29 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, getColumns } from "drizzle-orm";
 import { database } from "@/lib/database";
 import { articlesTable } from "@/lib/database/tables/articles.table";
+import { feedsTable } from "@/lib/database/tables/feeds.table";
 import type {
   Article,
   CreateArticlePayload,
   UpdateArticlePayload,
 } from "@/schemas/articles.schema";
 
+const articlesColumns = getColumns(articlesTable);
+
 export const articlesRepository = {
   findAllArticles: async (): Promise<Article[]> => {
-    return database.select().from(articlesTable);
+    return database
+      .select({
+        ...articlesColumns,
+        feed: {
+          id: feedsTable.id,
+          title: feedsTable.title,
+          siteUrl: feedsTable.siteUrl,
+          imageUrl: feedsTable.imageUrl,
+        },
+      })
+      .from(articlesTable)
+      .leftJoin(feedsTable, eq(articlesTable.feedId, feedsTable.id));
   },
 
   findArticleById: async (id: string): Promise<Article | null> => {
