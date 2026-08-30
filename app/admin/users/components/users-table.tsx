@@ -15,17 +15,15 @@ import type { User } from "@/schemas/users.schema";
 interface UsersTableProps {
   users: User[];
   loading: boolean;
-  onEdit: (user: User) => void;
-  onDelete: (user: User) => void;
   onToggleAdmin: (user: User, isAdmin: boolean) => void;
+  onDelete: (user: User) => void;
 }
 
 export function UsersTable({
   users,
   loading,
-  onEdit,
-  onDelete,
   onToggleAdmin,
+  onDelete,
 }: UsersTableProps) {
   if (loading) {
     return <p>Loading...</p>;
@@ -54,10 +52,7 @@ export function UsersTable({
                 onCheckedChange={(checked) => onToggleAdmin(user, checked)}
               />
             </TableCell>
-            <TableCell className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={() => onEdit(user)}>
-                Edit
-              </Button>
+            <TableCell>
               <Button
                 variant="destructive"
                 size="sm"
