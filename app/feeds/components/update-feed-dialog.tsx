@@ -2,7 +2,7 @@
 
 import { Save } from "lucide-react";
 import { useEffect, useState } from "react";
-import { updateFeedAction } from "@/actions/feeds.action";
+import { updateFeedAction } from "@/actions/feed/feeds.action";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

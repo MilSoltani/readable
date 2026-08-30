@@ -1,0 +1,88 @@
+import { and, eq } from "drizzle-orm";
+import { database } from "@/lib/database";
+import { articlesTable } from "@/lib/database/tables/articles.table";
+import type {
+  Article,
+  CreateArticlePayload,
+  UpdateArticlePayload,
+} from "@/schemas/articles.schema";
+
+export const articlesRepository = {
+  findAllArticles: async (): Promise<Article[]> => {
+    return database.select().from(articlesTable);
+  },
+
+  findArticleById: async (id: string): Promise<Article | null> => {
+    const [article] = await database
+      .select()
+      .from(articlesTable)
+      .where(eq(articlesTable.id, id))
+      .limit(1);
+
+    return article;
+  },
+
+  findArticleByGuid: async (
+    feedId: string,
+    guid: string,
+  ): Promise<Article | null> => {
+    const [article] = await database
+      .select()
+      .from(articlesTable)
+      .where(
+        and(eq(articlesTable.feedId, feedId), eq(articlesTable.guid, guid)),
+      )
+      .limit(1);
+
+    return article;
+  },
+
+  createArticle: async (data: CreateArticlePayload): Promise<Article> => {
+    const existingArticle = await articlesRepository.findArticleByGuid(
+      data.feedId,
+      data.guid,
+    );
+
+    if (existingArticle) {
+      throw new Error("Article already exists");
+    }
+
+    const [article] = await database
+      .insert(articlesTable)
+      .values({
+        feedId: data.feedId,
+        guid: data.guid,
+        url: data.url,
+        title: data.title,
+        description: data.description,
+        content: data.content,
+        author: data.author,
+        publishedAt: data.publishedAt,
+      })
+      .returning();
+
+    return article;
+  },
+
+  updateArticle: async (
+    id: string,
+    data: UpdateArticlePayload,
+  ): Promise<Article | null> => {
+    const [article] = await database
+      .update(articlesTable)
+      .set(data)
+      .where(eq(articlesTable.id, id))
+      .returning();
+
+    return article;
+  },
+
+  deleteArticle: async (id: string): Promise<Article | null> => {
+    const [article] = await database
+      .delete(articlesTable)
+      .where(eq(articlesTable.id, id))
+      .returning();
+
+    return article;
+  },
+};

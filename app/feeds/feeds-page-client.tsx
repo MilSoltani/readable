@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { getAllFeedsAction } from "@/actions/feeds.action";
+import { getAllFeedsAction } from "@/actions/feed/feeds.action";
 import { Button } from "@/components/ui/button";
 import type { Feed } from "@/schemas/feeds.schema";
 import { CreateFeedDialog } from "./components/create-feed-dialog";

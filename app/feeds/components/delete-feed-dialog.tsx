@@ -1,7 +1,7 @@
 "use client";
 
 import { Trash } from "lucide-react";
-import { deleteFeedAction } from "@/actions/feeds.action";
+import { deleteFeedAction } from "@/actions/feed/feeds.action";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

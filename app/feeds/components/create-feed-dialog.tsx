@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
-import { createFeedAction } from "@/actions/feeds.action";
+import { createFeedAction } from "@/actions/feed/feeds.action";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
