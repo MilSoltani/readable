@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn } from "lucide-react";
 import { useActionState } from "react";
 import { signinAction } from "@/actions/auth/signin.action";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,7 @@ export default function SigninForm() {
         </Field>
 
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Logging in..." : "Login"}
+          <LogIn className="size-3" /> {isPending ? "Logging in..." : "Login"}
         </Button>
 
         <p className="text-center text-sm">

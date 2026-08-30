@@ -1,5 +1,6 @@
 "use client";
 
+import { UserPlus } from "lucide-react";
 import { useActionState } from "react";
 import { signupAction } from "@/actions/auth/signup.action";
 import { Button } from "@/components/ui/button";
@@ -53,6 +54,7 @@ export default function SignupForm() {
         </Field>
 
         <Button type="submit" disabled={isPending}>
+          <UserPlus className="size-3" />{" "}
           {isPending ? "Signing up..." : "Sign Up"}
         </Button>
       </form>

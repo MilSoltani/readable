@@ -1,5 +1,6 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { useActionState } from "react";
 import { updatePasswordAction } from "@/actions/auth/update-password.action";
 import { Button } from "@/components/ui/button";
@@ -47,7 +48,7 @@ export function UpdatePasswordForm() {
       </div>
 
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Updating..." : "Update"}
+        <Save /> {isPending ? "Updating..." : "Update"}
       </Button>
 
       {state?.message && (

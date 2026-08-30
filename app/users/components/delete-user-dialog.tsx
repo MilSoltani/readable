@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash } from "lucide-react";
 import { deleteUserAction } from "@/actions/admin/users.action";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,6 +65,7 @@ export function DeleteUserDialog({
             disabled={isCurrentUser}
             className={isCurrentUser ? "cursor-not-allowed" : ""}
           >
+            <Trash className="size-3" />
             Delete
           </Button>
         </DialogFooter>

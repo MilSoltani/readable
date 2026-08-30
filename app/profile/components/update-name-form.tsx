@@ -1,5 +1,6 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { useActionState, useEffect, useState } from "react";
 import { updateNameAction } from "@/actions/auth/update-name.action";
 import { Button } from "@/components/ui/button";
@@ -41,7 +42,7 @@ export function UpdateNameForm({ currentName }: UpdateNameFormProps) {
       </div>
 
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Updating..." : "Update"}
+        <Save /> {isPending ? "Updating..." : "Update"}
       </Button>
 
       {state?.message && (

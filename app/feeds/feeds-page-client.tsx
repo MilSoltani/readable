@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { getAllFeedsAction } from "@/actions/feeds.action";
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,10 @@ export default function FeedsPageClient({
   return (
     <>
       <div className="flex justify-end">
-        <Button onClick={handleOpenCreateDialog}>Add Feed</Button>
+        <Button onClick={handleOpenCreateDialog}>
+          <Plus />
+          Add Feed
+        </Button>
       </div>
 
       <FeedsTable

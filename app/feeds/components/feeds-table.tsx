@@ -1,5 +1,6 @@
 "use client";
 
+import { Pen, Trash } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -39,7 +40,7 @@ export function FeedsTable({
           <TableHead></TableHead>
           <TableHead>Title</TableHead>
           <TableHead>Description</TableHead>
-          <TableHead className="text-right w-40">Actions</TableHead>
+          <TableHead className="text-right w-40 pe-3">Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -77,8 +78,10 @@ export function FeedsTable({
                     disabled={!isOwner}
                     className={!isOwner ? "cursor-not-allowed" : ""}
                   >
+                    <Pen className="size-3" />
                     Edit
                   </Button>
+
                   <Button
                     variant="destructive"
                     size="sm"
@@ -86,6 +89,7 @@ export function FeedsTable({
                     disabled={!isOwner}
                     className={!isOwner ? "cursor-not-allowed" : ""}
                   >
+                    <Trash className="size-3" />
                     Delete
                   </Button>
                 </div>

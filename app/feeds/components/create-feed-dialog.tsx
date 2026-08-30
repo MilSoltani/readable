@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useState } from "react";
 import { createFeedAction } from "@/actions/feeds.action";
 import { Button } from "@/components/ui/button";
@@ -81,6 +82,7 @@ export function CreateFeedDialog({
               Cancel
             </Button>
             <Button type="submit" disabled={isLoading || !url}>
+              <Plus />
               {isLoading ? "Adding..." : "Add"}
             </Button>
           </DialogFooter>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash } from "lucide-react";
 import { deleteFeedAction } from "@/actions/feeds.action";
 import { Button } from "@/components/ui/button";
 import {
@@ -65,7 +66,7 @@ export function DeleteFeedDialog({
             disabled={isNotOwner}
             className={isNotOwner ? "cursor-not-allowed" : ""}
           >
-            Delete
+            <Trash /> Delete
           </Button>
         </DialogFooter>
       </DialogContent>

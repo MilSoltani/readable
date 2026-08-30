@@ -1,5 +1,6 @@
 "use client";
 
+import { Send } from "lucide-react";
 import { useActionState } from "react";
 import { forgotPasswordAction } from "@/actions/auth/forgot-password.action";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,7 @@ export default function ForgotPasswordForm() {
         </Field>
 
         <Button type="submit" disabled={isPending}>
+          <Send className="size-3" />
           {isPending ? "Sending..." : "Send Reset Link"}
         </Button>
       </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { updateFeedAction } from "@/actions/feeds.action";
 import { Button } from "@/components/ui/button";
@@ -130,7 +131,7 @@ export function UpdateFeedDialog({
               disabled={isLoading || isNotOwner}
               className={isNotOwner ? "cursor-not-allowed" : ""}
             >
-              {isLoading ? "Updating..." : "Update"}
+              <Save className="size-3" /> {isLoading ? "Updating..." : "Update"}
             </Button>
           </DialogFooter>
         </form>

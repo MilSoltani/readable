@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -74,6 +75,7 @@ export function UsersTable({
                   user.id === currentUserId ? "cursor-not-allowed" : ""
                 }
               >
+                <Trash className="size-3" />
                 Delete
               </Button>
             </TableCell>

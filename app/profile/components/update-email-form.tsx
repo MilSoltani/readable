@@ -1,5 +1,6 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { useActionState } from "react";
 import { updateEmailAction } from "@/actions/auth/update-email.action";
 import { Button } from "@/components/ui/button";
@@ -46,7 +47,7 @@ export function UpdateEmailForm() {
       </div>
 
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Sending..." : "Update"}
+        <Save /> {isPending ? "Sending..." : "Update"}
       </Button>
 
       {state?.message && (

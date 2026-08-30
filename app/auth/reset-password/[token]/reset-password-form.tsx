@@ -1,5 +1,6 @@
 "use client";
 
+import { Save } from "lucide-react";
 import { use, useActionState } from "react";
 import { resetPasswordAction } from "@/actions/auth/reset-password.action";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,7 @@ export default function ResetPasswordForm({
         </Field>
 
         <Button type="submit" disabled={isPending}>
+          <Save className="size-3" />{" "}
           {isPending ? "Resetting..." : "Reset Password"}
         </Button>
       </form>
