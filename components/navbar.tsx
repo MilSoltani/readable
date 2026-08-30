@@ -34,7 +34,7 @@ export function NavbarClient() {
 
   return (
     <nav className="bg-card border-b sticky top-0 z-50">
-      <div className="mx-auto flex h-14 max-w-7xl items-center px-4">
+      <div className="mx-auto flex h-14 max-w-6xl items-center px-4">
         <Link href="/" className="text-lg font-bold tracking-tight">
           Readable
         </Link>

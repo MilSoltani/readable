@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <AuthProvider initialUser={user}>
           <NavbarClient />
-          <main className="flex-1 w-full max-w-7xl mx-auto px-4">
+          <main className="flex-1 w-full max-w-6xl mx-auto px-4 mt-4">
             {children}
           </main>
         </AuthProvider>
