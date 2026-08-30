@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { verifyAccessToken } from "./lib/auth";
 
-const publicPaths = ["/auth/signin", "/auth/signup"];
+const publicPaths = ["/auth/signin", "/auth/signup", "/auth/forgot-password"];
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -10,7 +10,16 @@ export async function middleware(request: NextRequest) {
     (path) => pathname === path || pathname.startsWith(`${path}/`),
   );
 
-  if (isPublicPath) return NextResponse.next();
+  if (isPublicPath) {
+    const token = request.cookies.get("accessToken")?.value;
+
+    if (token) {
+      const user = await verifyAccessToken(token);
+      if (user) return NextResponse.redirect(new URL("/", request.url));
+    }
+
+    return NextResponse.next();
+  }
 
   const token = request.cookies.get("accessToken")?.value;
 
