@@ -37,5 +37,5 @@ export async function confirmEmailAction(
 
   await usersRepository.confirmEmailChange(user.id);
 
-  redirect("/settings");
+  redirect("/profile");
 }

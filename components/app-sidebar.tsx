@@ -27,7 +27,7 @@ const data = {
     },
     {
       title: "Users",
-      url: "/admin/users",
+      url: "/users",
       icon: <Users />,
     },
   ],
