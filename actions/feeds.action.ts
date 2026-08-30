@@ -2,12 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
+import { fetchFeed } from "@/lib/fetch-feeds";
 import { feedsRepository } from "@/repositories/feeds.repository";
-import type {
-  CreateFeedPayload,
-  Feed,
-  UpdateFeedPayload,
-} from "@/schemas/feeds.schema";
+import type { Feed, UpdateFeedPayload } from "@/schemas/feeds.schema";
 
 export type FeedActionResponse = {
   success: boolean;
@@ -62,13 +59,19 @@ export async function getFeedByIdAction(
 }
 
 export async function createFeedAction(
-  data: CreateFeedPayload,
+  url: string,
 ): Promise<FeedActionResponse> {
   const user = await requireAuth();
 
   try {
+    const parsedFeed = await fetchFeed(url);
+
     const feed = await feedsRepository.createFeed({
-      ...data,
+      url,
+      title: parsedFeed.title ?? "Untitled Feed",
+      description: parsedFeed.description ?? "",
+      siteUrl: parsedFeed.siteUrl ?? url,
+      imageUrl: parsedFeed.imageUrl ?? null,
       createdBy: user.sub,
     });
 
@@ -79,11 +82,10 @@ export async function createFeedAction(
       feed,
       message: "Feed created successfully",
     };
-  } catch (_error) {
+  } catch (error) {
     return {
       success: false,
-      message:
-        _error instanceof Error ? _error.message : "Failed to create feed",
+      message: error instanceof Error ? error.message : "Failed to create feed",
     };
   }
 }

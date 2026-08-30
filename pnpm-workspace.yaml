@@ -1,4 +1,5 @@
 allowBuilds:
   esbuild: true
+  iconv: true
   sharp: false
   unrs-resolver: false
