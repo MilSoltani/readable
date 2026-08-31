@@ -15,6 +15,7 @@ export const articlesTable = snakeCase.table(
     title: text().notNull(),
     description: text(),
     content: text(),
+    extractedContent: text(),
     author: text(),
 
     publishedAt: timestamp({ withTimezone: true }),

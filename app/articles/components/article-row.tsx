@@ -2,17 +2,26 @@
 
 import { ArrowLeft, CalendarDays } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader } from "@/components/ui/sheet";
 import { TableCell, TableRow } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Article } from "@/schemas/articles.schema";
 import { formatGermanDateTime } from "@/util/format-date";
 import { getInitials } from "@/util/get-initials";
 
 export default function ArticleRow({ article }: { article: Article }) {
   const [sheetOpen, setSheetOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = sheetOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [sheetOpen]);
 
   return (
     <TableRow key={article.id}>
@@ -63,10 +72,10 @@ export default function ArticleRow({ article }: { article: Article }) {
           <SheetContent
             showCloseButton={false}
             side="bottom"
-            className="h-[95vh]"
+            className="h-[95vh] flex flex-col"
           >
-            <SheetHeader>
-              <div className="mb-4">
+            <SheetHeader className="shrink-0">
+              <div className="text-end">
                 <Button
                   variant="secondary"
                   size="lg"
@@ -75,27 +84,55 @@ export default function ArticleRow({ article }: { article: Article }) {
                     setSheetOpen(false);
                   }}
                 >
-                  <ArrowLeft className="mr-2 h-4 w-4" /> Go Back to list
+                  <ArrowLeft className="mr-2 h-4 w-4" />
+                  Go Back to list
                 </Button>
               </div>
             </SheetHeader>
 
-            <div className="mx-auto w-full max-w-prose">
-              <div className="mb-8 text-2xl font-bold">
-                <a href={article.url} target="_blank">
-                  <h2>{article.title}</h2>
-                </a>
-              </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <div className="mx-auto w-full max-w-prose pb-8">
+                <div className="mb-8 text-2xl font-bold">
+                  <a href={article.url} target="_blank">
+                    <h2>{article.title}</h2>
+                  </a>
+                </div>
 
-              {article.content && (
-                <article
-                  className="text-lg"
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
-                  dangerouslySetInnerHTML={{
-                    __html: article.content,
-                  }}
-                />
-              )}
+                <Tabs defaultValue="feedContentTab">
+                  <TabsList className="my-2">
+                    <TabsTrigger value="feedContentTab">
+                      Feed Content
+                    </TabsTrigger>
+                    <TabsTrigger value="extractedContentTab">
+                      Extracted Content
+                    </TabsTrigger>
+                  </TabsList>
+
+                  <TabsContent value="feedContentTab">
+                    {article.content && (
+                      <article
+                        className="text-lg"
+                        // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
+                        dangerouslySetInnerHTML={{
+                          __html: article.content,
+                        }}
+                      />
+                    )}
+                  </TabsContent>
+
+                  <TabsContent value="extractedContentTab">
+                    {article.extractedContent && (
+                      <article
+                        className="text-lg"
+                        // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
+                        dangerouslySetInnerHTML={{
+                          __html: article.extractedContent,
+                        }}
+                      />
+                    )}
+                  </TabsContent>
+                </Tabs>
+              </div>
             </div>
           </SheetContent>
         </Sheet>

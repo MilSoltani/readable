@@ -9,6 +9,7 @@ export const articleSchema = z.object({
   title: z.string(),
   description: z.string().nullable().optional(),
   content: z.string().nullable().optional(),
+  extractedContent: z.string().nullable().optional(),
   author: z.string().nullable().optional(),
   publishedAt: z.date().nullable().optional(),
   createdAt: z.date(),
@@ -25,6 +26,7 @@ export const createArticleSchema = articleSchema.pick({
   title: true,
   description: true,
   content: true,
+  extractedContent: true,
   author: true,
   publishedAt: true,
 });

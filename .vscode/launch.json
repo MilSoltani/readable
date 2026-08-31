@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Start debug worker",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm debug:worker"
+    },
+    {
+      "name": "Attach Node",
+      "type": "node",
+      "request": "attach",
+      "skipFiles": ["<node_internals>/**"],
+      "port": 9229
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug",
+      "configurations": ["Start debug worker", "Attach Node"]
+    }
+  ]
+}

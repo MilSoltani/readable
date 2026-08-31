@@ -2,6 +2,7 @@ import Parser from "rss-parser";
 import { database } from "@/lib/database";
 import { articlesTable } from "@/lib/database/tables/articles.table";
 import { feedsTable } from "@/lib/database/tables/feeds.table";
+import { extractContent } from "@/lib/extract-contnet";
 import { sanitize } from "@/lib/sanitizer";
 import type { Feed } from "@/schemas/feeds.schema";
 
@@ -18,6 +19,8 @@ async function syncFeed(feed: Feed) {
 
       if (!guid || !item.title || !item.link) continue;
 
+      const extractedContent = await extractContent(item.link);
+
       await database
         .insert(articlesTable)
         .values({
@@ -27,6 +30,9 @@ async function syncFeed(feed: Feed) {
           url: item.link,
           description: item.contentSnippet ?? null,
           content: item.content ? sanitize(item.content) : null,
+          extractedContent: extractedContent
+            ? sanitize(extractedContent)
+            : null,
           author: item.creator ?? null,
           publishedAt: item.isoDate ? new Date(item.isoDate) : null,
         })
