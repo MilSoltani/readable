@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { feedSchema } from "./feeds.schema";
+import { interactionSchema } from "./interactions.schema";
 
 export const articleSchema = z.object({
   id: z.uuid(),
@@ -15,6 +16,14 @@ export const articleSchema = z.object({
   createdAt: z.date(),
   feed: feedSchema
     .pick({ id: true, title: true, siteUrl: true, imageUrl: true })
+    .nullable()
+    .optional(),
+  interaction: interactionSchema
+    .pick({
+      isRead: true,
+      isSaved: true,
+      rating: true,
+    })
     .nullable()
     .optional(),
 });

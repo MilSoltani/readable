@@ -17,10 +17,12 @@ export type ArticleActionResponse = {
 };
 
 export async function getAllArticlesAction(): Promise<ArticleActionResponse> {
-  await requireAuth();
+  const token = await requireAuth();
 
   try {
-    const articles = await articlesRepository.findAllArticles();
+    const articles = await articlesRepository.findAllArticles({
+      userId: token.sub,
+    });
 
     return {
       success: true,

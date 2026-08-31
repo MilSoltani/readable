@@ -2,8 +2,8 @@ import { and, eq } from "drizzle-orm";
 import { database } from "@/lib/database";
 import { interactionsTable } from "@/lib/database/tables/interactions.table";
 import type {
-  CreateInteractionPayload,
   Interaction,
+  UpdateInteractionPayload,
 } from "@/schemas/interactions.schema";
 
 export const interactionsRepository = {
@@ -25,25 +25,32 @@ export const interactionsRepository = {
     return interaction ?? null;
   },
 
-  createInteraction: async (
+  upsertInteraction: async (
     userId: string,
-    data: CreateInteractionPayload,
+    articleId: string,
+    data: UpdateInteractionPayload,
   ): Promise<Interaction> => {
     const [interaction] = await database
       .insert(interactionsTable)
       .values({
         userId,
-        articleId: data.articleId,
-        isRead: data.isRead,
-        isSaved: data.isSaved,
-        rating: data.rating,
+        articleId,
+        isRead: data.isRead ?? false,
+        isSaved: data.isSaved ?? false,
+        rating: data.rating ?? null,
       })
       .onConflictDoUpdate({
         target: [interactionsTable.userId, interactionsTable.articleId],
         set: {
-          isRead: data.isRead,
-          isSaved: data.isSaved,
-          rating: data.rating,
+          ...(data.isRead !== undefined && {
+            isRead: data.isRead,
+          }),
+          ...(data.isSaved !== undefined && {
+            isSaved: data.isSaved,
+          }),
+          ...(data.rating !== undefined && {
+            rating: data.rating,
+          }),
           updatedAt: new Date(),
         },
       })

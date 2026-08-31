@@ -4,8 +4,8 @@ import { revalidatePath } from "next/cache";
 import { requireAuth } from "@/lib/auth";
 import { interactionsRepository } from "@/repositories/interactions.repository";
 import type {
-  CreateInteractionPayload,
   Interaction,
+  UpdateInteractionPayload,
 } from "@/schemas/interactions.schema";
 
 export type InteractionActionResponse = {
@@ -17,11 +17,11 @@ export type InteractionActionResponse = {
 export async function getInteractionByArticleIdAction(
   articleId: string,
 ): Promise<InteractionActionResponse> {
-  const user = await requireAuth();
+  const token = await requireAuth();
 
   try {
     const interaction = await interactionsRepository.findInteractionByArticleId(
-      user.sub,
+      token.sub,
       articleId,
     );
 
@@ -44,30 +44,30 @@ export async function getInteractionByArticleIdAction(
   }
 }
 
-export async function createInteractionAction(
-  data: CreateInteractionPayload,
+export async function upsertInteractionAction(
+  articleId: string,
+  data: UpdateInteractionPayload,
 ): Promise<InteractionActionResponse> {
-  const user = await requireAuth();
+  const token = await requireAuth();
 
   try {
-    const interaction = await interactionsRepository.createInteraction(
-      user.sub,
+    const interaction = await interactionsRepository.upsertInteraction(
+      token.sub,
+      articleId,
       data,
     );
 
-    revalidatePath("/articles");
-    revalidatePath(`/articles/${data.articleId}`);
+    revalidatePath("/");
 
     return {
       success: true,
       interaction,
-      message: "Interaction created successfully",
     };
   } catch (error) {
     return {
       success: false,
       message:
-        error instanceof Error ? error.message : "Failed to create interaction",
+        error instanceof Error ? error.message : "Failed to update interaction",
     };
   }
 }
@@ -75,11 +75,11 @@ export async function createInteractionAction(
 export async function deleteInteractionAction(
   articleId: string,
 ): Promise<InteractionActionResponse> {
-  const user = await requireAuth();
+  const token = await requireAuth();
 
   try {
     const interaction = await interactionsRepository.deleteInteraction(
-      user.sub,
+      token.sub,
       articleId,
     );
 
@@ -90,13 +90,11 @@ export async function deleteInteractionAction(
       };
     }
 
-    revalidatePath("/articles");
-    revalidatePath(`/articles/${articleId}`);
+    revalidatePath("/");
 
     return {
       success: true,
       interaction,
-      message: "Interaction deleted successfully",
     };
   } catch (error) {
     return {

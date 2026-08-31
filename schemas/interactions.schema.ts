@@ -11,12 +11,21 @@ export const interactionSchema = z.object({
 });
 
 export const createInteractionSchema = interactionSchema.pick({
-  userId: true,
   articleId: true,
   isRead: true,
   isSaved: true,
   rating: true,
 });
 
+export const updateInteractionSchema = createInteractionSchema
+  .omit({
+    articleId: true,
+  })
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  });
+
 export type Interaction = z.infer<typeof interactionSchema>;
 export type CreateInteractionPayload = z.infer<typeof createInteractionSchema>;
+export type UpdateInteractionPayload = z.infer<typeof updateInteractionSchema>;
