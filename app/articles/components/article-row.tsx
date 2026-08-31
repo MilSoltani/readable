@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { ArrowDown, CalendarDays } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -72,20 +72,20 @@ export default function ArticleRow({ article }: { article: Article }) {
           <SheetContent
             showCloseButton={false}
             side="bottom"
-            className="h-[95vh] flex flex-col"
+            className="h-[98vh] flex flex-col"
           >
             <SheetHeader className="shrink-0">
               <div className="text-end">
                 <Button
                   variant="secondary"
-                  size="lg"
+                  size="default"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSheetOpen(false);
                   }}
                 >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Go Back to list
+                  <ArrowDown className="h-4 w-4" />
+                  Back to Articles
                 </Button>
               </div>
             </SheetHeader>
@@ -98,27 +98,15 @@ export default function ArticleRow({ article }: { article: Article }) {
                   </a>
                 </div>
 
-                <Tabs defaultValue="feedContentTab">
+                <Tabs defaultValue="extractedContentTab">
                   <TabsList className="my-2">
-                    <TabsTrigger value="feedContentTab">
-                      Feed Content
-                    </TabsTrigger>
                     <TabsTrigger value="extractedContentTab">
                       Extracted Content
                     </TabsTrigger>
+                    <TabsTrigger value="feedContentTab">
+                      Feed Content
+                    </TabsTrigger>
                   </TabsList>
-
-                  <TabsContent value="feedContentTab">
-                    {article.content && (
-                      <article
-                        className="text-lg"
-                        // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
-                        dangerouslySetInnerHTML={{
-                          __html: article.content,
-                        }}
-                      />
-                    )}
-                  </TabsContent>
 
                   <TabsContent value="extractedContentTab">
                     {article.extractedContent && (
@@ -127,6 +115,18 @@ export default function ArticleRow({ article }: { article: Article }) {
                         // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
                         dangerouslySetInnerHTML={{
                           __html: article.extractedContent,
+                        }}
+                      />
+                    )}
+                  </TabsContent>
+
+                  <TabsContent value="feedContentTab">
+                    {article.content && (
+                      <article
+                        className="text-lg"
+                        // biome-ignore lint/security/noDangerouslySetInnerHtml : already cleaned
+                        dangerouslySetInnerHTML={{
+                          __html: article.content,
                         }}
                       />
                     )}
